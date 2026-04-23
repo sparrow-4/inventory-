@@ -1,0 +1,149 @@
+ <div class="min-h-screen bg-surface">
+
+
+      <main class="max-w-[1000px] mx-auto p-xl lg:p-xxl space-y-xl">
+        <!-- Header -->
+        <div class="flex items-center gap-md mb-lg">
+          <button routerLink="/inventory" class="p-sm hover:bg-surface-container rounded-full transition-colors text-on-surface-variant">
+            <lucide-icon name="arrow-left" class="w-6 h-6"></lucide-icon>
+          </button>
+          <div>
+            <h1 class="text-2xl font-bold text-on-surface">{{isEditMode ? 'Edit Product' : 'Register New Product'}}</h1>
+            <p class="text-on-surface-variant body-md">{{isEditMode ? 'Update SKU information and stock levels.' : 'Complete the fields below to add a new item to the inventory.'}}</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-xl">
+          <!-- Main Form Area -->
+          <div class="lg:col-span-2 space-y-xl">
+            <div class="card space-y-lg">
+              <h3 class="text-lg font-semibold border-b border-outline-variant pb-md">Basic Information</h3>
+              
+              <form [formGroup]="productForm" (ngSubmit)="onSubmit()" class="space-y-lg">
+                <div class="space-y-sm">
+                  <label class="label-md text-on-surface-variant">Product Name</label>
+                  <div class="relative">
+                    <lucide-icon name="package" class="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant/50"></lucide-icon>
+                    <input type="text" formControlName="name" placeholder="e.g. Industrial Steel Pipe" class="input-field w-full pl-12 py-3" required>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+                  <div class="space-y-sm">
+                    <label class="label-md text-on-surface-variant">SKU ID</label>
+                    <div class="relative">
+                      <lucide-icon name="hash" class="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant/50"></lucide-icon>
+                      <input type="text" formControlName="sku" placeholder="AUTO-GEN-001" class="input-field w-full pl-12 py-3">
+                    </div>
+                    <p class="text-[11px] text-on-surface-variant italic">Leave empty to auto-generate unique SKU.</p>
+                  </div>
+                  <div class="space-y-sm">
+                    <label class="label-md text-on-surface-variant">Category</label>
+                    <div class="relative">
+                      <lucide-icon name="layers" class="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant/50"></lucide-icon>
+                      <select formControlName="category" class="input-field w-full pl-12 py-3 appearance-none">
+                        <option>Select Category</option>
+                        <option *ngFor="let cat of categories">{{ cat }}</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="space-y-sm">
+                  <label class="label-md text-on-surface-variant">Description</label>
+                  <textarea rows="4" formControlName="description" placeholder="Enter detailed product specifications, usage guidelines, or storage requirements..." class="input-field w-full py-3 resize-none"></textarea>
+                </div>
+              </form>
+            </div>
+
+            <div class="card space-y-lg">
+              <h3 class="text-lg font-semibold border-b border-outline-variant pb-md">Inventory & Pricing</h3>
+              
+              <form [formGroup]="productForm" class="space-y-lg">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+                  <div class="space-y-sm">
+                    <label class="label-md text-on-surface-variant">Unit Price ($)</label>
+                    <div class="relative">
+                      <lucide-icon name="dollar-sign" class="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant/50"></lucide-icon>
+                      <input type="number" formControlName="price" placeholder="0.00" class="input-field w-full pl-12 py-3">
+                    </div>
+                  </div>
+                  <div class="space-y-sm">
+                    <label class="label-md text-on-surface-variant">Initial Quantity</label>
+                    <div class="relative">
+                      <lucide-icon name="package" class="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant/50"></lucide-icon>
+                      <input type="number" formControlName="quantity" placeholder="0" class="input-field w-full pl-12 py-3">
+                    </div>
+                  </div>
+                </div>
+              </form>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-lg pt-md">
+                <div class="space-y-sm">
+                  <label class="label-md text-on-surface-variant">Low Stock Threshold</label>
+                  <input type="number" placeholder="10" class="input-field w-full py-3">
+                </div>
+                <div class="space-y-sm">
+                  <label class="label-md text-on-surface-variant">Warehouse Aisle/Bin</label>
+                  <input type="text" placeholder="B-12-04" class="input-field w-full py-3">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sidebar Form Info -->
+          <div class="space-y-xl">
+            <div class="card bg-primary/[0.02] border-primary/20">
+              <div class="flex items-center gap-md text-primary mb-md">
+                <lucide-icon name="info" class="w-5 h-5"></lucide-icon>
+                <h4 class="font-bold">Guidelines</h4>
+              </div>
+              <ul class="space-y-md text-sm text-on-surface-variant leading-relaxed">
+                <li class="flex gap-sm">
+                  <span class="w-1.5 h-1.5 rounded-full bg-primary mt-1.5 shrink-0"></span>
+                  Ensure SKU IDs match the corporate standard (PRD-XXXX).
+                </li>
+                <li class="flex gap-sm">
+                  <span class="w-1.5 h-1.5 rounded-full bg-primary mt-1.5 shrink-0"></span>
+                  Quantities update in real-time across all regional warehouses.
+                </li>
+                <li class="flex gap-sm">
+                  <span class="w-1.5 h-1.5 rounded-full bg-primary mt-1.5 shrink-0"></span>
+                  Descriptions should include material composition for safety audits.
+                </li>
+              </ul>
+            </div>
+
+            <div class="card p-0 overflow-hidden">
+              <div class="p-lg bg-surface-container-low border-b border-outline-variant">
+                <h4 class="font-bold text-on-surface">Publishing</h4>
+              </div>
+              <div class="p-lg space-y-md">
+                <div class="flex items-center justify-between text-sm">
+                  <span class="text-on-surface-variant">Status</span>
+                  <span class="font-bold text-success flex items-center gap-xs">
+                    <span class="w-2 h-2 rounded-full bg-success"></span>
+                    Ready
+                  </span>
+                </div>
+                <div class="flex items-center justify-between text-sm">
+                  <span class="text-on-surface-variant">Visibility</span>
+                  <span class="font-bold text-on-surface">Internal Only</span>
+                </div>
+                
+                <div class="pt-lg flex flex-col gap-md">
+                  <button (click)="onSubmit()" class="btn-primary w-full flex items-center justify-center gap-md py-3" [disabled]="loading">
+                    <lucide-icon name="save" class="w-5 h-5"></lucide-icon>
+                    {{ loading ? 'Saving...' : (isEditMode ? 'Update Product' : 'Create Product') }}
+                  </button>
+                  <button type="button" (click)="onCancel()" class="btn-secondary w-full flex items-center justify-center gap-md py-3 text-error hover:bg-error/5 hover:border-error">
+                    <lucide-icon name="x" class="w-5 h-5"></lucide-icon>
+                    Cancel
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
