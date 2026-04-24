@@ -9,7 +9,7 @@ import { InventoryService } from '../../../core/services/inventory.service';
 @Component({
   selector: 'app-inventory-list',
   standalone: true,
-  imports: [CommonModule, RouterModule, NavbarComponent, FormsModule, LucideAngularModule],
+  imports: [CommonModule, RouterModule, FormsModule, LucideAngularModule],
   templateUrl: './inventory-list.html',
   styleUrls: ['./inventory-list.css']
 })

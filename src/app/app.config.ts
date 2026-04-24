@@ -30,9 +30,13 @@ import {
   Save, 
   X, 
   Info, 
-  DollarSign, 
-  Layers, 
-  Hash 
+  IndianRupee,
+  Layers,
+  XCircle,
+  Hash,
+  Image,
+  Camera,
+  Upload
 } from 'lucide-angular';
 
 export const appConfig: ApplicationConfig = {
@@ -65,11 +69,15 @@ export const appConfig: ApplicationConfig = {
         ArrowUpDown, 
         ArrowLeft, 
         Save, 
-        X, 
+        X,
+        XCircle,
         Info, 
-        DollarSign, 
+        IndianRupee, 
         Layers, 
-        Hash 
+        Hash,
+        Image,
+        Camera,
+        Upload
       })
     )
   ]

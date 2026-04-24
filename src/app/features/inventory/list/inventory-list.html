@@ -1,116 +1,123 @@
- <div class="min-h-screen bg-surface">
-     
+<div class="min-h-screen bg-surface">
 
-      <main class="max-w-[1440px] mx-auto p-xl lg:p-xxl space-y-xl">
-        <!-- Header & Actions -->
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-lg">
-          <div>
-            <h1 class="text-on-surface">Inventory Repository</h1>
-            <p class="text-on-surface-variant body-md mt-xs">Manage your global stock levels and SKU metadata.</p>
-          </div>
-          <div class="flex items-center gap-md">
-            <button class="btn-secondary flex items-center gap-sm">
-              <lucide-icon name="download" class="w-4 h-4"></lucide-icon>
-              Export CSV
-            </button>
-            <button routerLink="/inventory/add" class="btn-primary flex items-center gap-sm shadow-md shadow-primary/10">
-              <lucide-icon name="plus" class="w-4 h-4"></lucide-icon>
-              New Product
-            </button>
-          </div>
-        </div>
 
-        <!-- Filters & Search -->
-        <div class="card flex flex-col md:flex-row items-center gap-lg">
-          <div class="relative w-full md:max-w-md">
-            <lucide-icon name="search" class="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant"></lucide-icon>
-            <input type="text" [(ngModel)]="searchTerm" (input)="filterProducts()" placeholder="Search by SKU, Product Name, or Category..." class="input-field w-full pl-12">
-          </div>
-          <div class="flex items-center gap-md w-full md:w-auto">
-            <button class="btn-secondary py-2 flex items-center gap-sm flex-grow md:flex-grow-0">
-              <lucide-icon name="filter" class="w-4 h-4"></lucide-icon>
-              Filter
-            </button>
-            <select class="input-field py-2 flex-grow md:flex-grow-0 min-w-[160px]">
-              <option>All Categories</option>
-              <option>Mechanical</option>
-              <option>Electrical</option>
-              <option>Raw Materials</option>
-            </select>
-          </div>
-          <div class="ml-auto text-on-surface-variant body-md hidden lg:block">
-            Showing <span class="font-bold text-on-surface">1-{{ filteredProducts.length }}</span> of <span class="font-bold text-on-surface">{{ products.length }}</span> items
-          </div>
-        </div>
+  <main class="max-w-[1440px] mx-auto p-xl lg:p-xxl space-y-xl">
+    <!-- Header & Actions -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-lg">
+      <div>
+        <h1 class="text-on-surface">Inventory Repository</h1>
+        <p class="text-on-surface-variant body-md mt-xs">Manage your global stock levels and SKU metadata.</p>
+      </div>
+      <div class="flex items-center gap-md">
+        <button class="btn-secondary flex items-center gap-sm">
+          <lucide-icon name="download" class="w-4 h-4"></lucide-icon>
+          Export CSV
+        </button>
+        <button routerLink="/inventory/add" class="btn-primary flex items-center gap-sm shadow-md shadow-primary/10">
+          <lucide-icon name="plus" class="w-4 h-4"></lucide-icon>
+          New Product
+        </button>
+      </div>
+    </div>
 
-        <!-- Table -->
-        <div class="card overflow-hidden px-0 py-0">
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse">
-              <thead class="bg-surface-container-low text-on-surface-variant border-b border-outline-variant">
-                <tr>
-                 
-                  <th class="px-lg py-md label-md">
-                    <div class="flex items-center gap-xs cursor-pointer hover:text-primary transition-colors">
-                      SKU <lucide-icon name="arrow-up-down" class="w-3 h-3"></lucide-icon>
-                    </div>
-                  </th>
-                  <th class="px-lg py-md label-md">
-                    <div class="flex items-center gap-xs cursor-pointer hover:text-primary transition-colors">
-                      Product Name <lucide-icon name="arrow-up-down" class="w-3 h-3"></lucide-icon>
-                    </div>
-                  </th>
-                  <th class="px-lg py-md label-md">Category</th>
-                  <th class="px-lg py-md label-md text-right">Price</th>
-                  <th class="px-lg py-md label-md text-right">Stock</th>
-                  <th class="px-lg py-md label-md">Status</th>
-                  <th class="px-lg py-md"></th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-outline-variant">
-                <tr *ngFor="let item of filteredProducts" class="hover:bg-surface-container-low/50 transition-colors group">
-                  
-                  <td class="px-lg py-md tabular-nums font-semibold text-primary">{{item.sku}}</td>
-                  <td class="px-lg py-md font-medium text-on-surface">{{item.name}}</td>
-                  <td class="px-lg py-md text-on-surface-variant body-md">{{item.category}}</td>
-                  <td class="px-lg py-md tabular-nums text-right text-on-surface font-medium">{{item.price | currency}}</td>
-                  <td class="px-lg py-md tabular-nums text-right font-bold" [ngClass]="{'text-error': item.quantity < 10, 'text-warning': item.quantity >= 10 && item.quantity < 50}">
-                    {{item.quantity}}
-                  </td>
-                  <td class="px-lg py-md">
-                    <span class="status-pill" [ngClass]="{
+    <!-- Filters & Search -->
+    <div class="card flex flex-col md:flex-row items-center gap-lg">
+      <div class="relative w-full md:max-w-md">
+        <lucide-icon name="search"
+          class="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant"></lucide-icon>
+        <input type="text" [(ngModel)]="searchTerm" (input)="filterProducts()"
+          placeholder="Search by SKU, Product Name, or Category..." class="input-field w-full pl-12">
+      </div>
+      <div class="flex items-center gap-md w-full md:w-auto">
+        <select class="input-field py-2 flex-grow md:flex-grow-0 min-w-[160px]">
+          <option>All Categories</option>
+          <option>Mechanical</option>
+          <option>Electrical</option>
+          <option>Raw Materials</option>
+        </select>
+      </div>
+      <div class="ml-auto text-on-surface-variant body-md hidden lg:block">
+        Showing <span class="font-bold text-on-surface">1-{{ filteredProducts.length }}</span> of <span
+          class="font-bold text-on-surface">{{ products.length }}</span> items
+      </div>
+    </div>
+
+    <!-- Table -->
+    <div class="card overflow-hidden px-0 py-0">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-surface-container-low text-on-surface-variant border-b border-outline-variant">
+            <tr>
+
+              <th class="px-lg py-md label-md">
+                <div class="flex items-center gap-xs cursor-pointer hover:text-primary transition-colors">
+                  SKU <lucide-icon name="arrow-up-down" class="w-3 h-3"></lucide-icon>
+                </div>
+              </th>
+              <th class="px-lg py-md label-md">
+                <div class="flex items-center gap-xs cursor-pointer hover:text-primary transition-colors">
+                  Product Name <lucide-icon name="arrow-up-down" class="w-3 h-3"></lucide-icon>
+                </div>
+              </th>
+              <th class="px-lg py-md label-md">Category</th>
+              <th class="px-lg py-md label-md text-right">Price</th>
+              <th class="px-lg py-md label-md text-right">Stock</th>
+              <th class="px-lg py-md label-md">Status</th>
+              <th class="px-lg py-md"></th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-outline-variant">
+            <tr *ngFor="let item of filteredProducts" class="hover:bg-surface-container-low/50 transition-colors group">
+
+              <td class="px-lg py-md tabular-nums font-semibold text-primary">{{item.sku}}</td>
+              <td class="px-lg py-md font-medium text-on-surface">{{item.name}}</td>
+              <td class="px-lg py-md text-on-surface-variant body-md">{{item.category}}</td>
+              <td class="px-lg py-md tabular-nums text-right text-on-surface font-medium">{{item.price |
+                currency:'INR':'symbol'}}</td>
+              <td class="px-lg py-md tabular-nums text-right font-bold"
+                [ngClass]="{'text-error': item.quantity < 10, 'text-warning': item.quantity >= 10 && item.quantity < 50}">
+                {{item.quantity}}
+              </td>
+              <td class="px-lg py-md">
+                <span class="status-pill" [ngClass]="{
                       'bg-success/10 text-success-text': item.status === 'In Stock',
                       'bg-warning/10 text-warning-text': item.status === 'Low Stock',
                       'bg-error/10 text-error-text': item.status === 'Out of Stock'
                     }">
-                      <span class="w-1.5 h-1.5 rounded-full" [ngClass]="{
+                  <span class="w-1.5 h-1.5 rounded-full" [ngClass]="{
                         'bg-success': item.status === 'In Stock',
                         'bg-warning': item.status === 'Low Stock',
                         'bg-error': item.status === 'Out of Stock'
                       }"></span>
-                      {{item.status}}
-                    </span>
-                  </td>
-                  <td class="px-lg py-md text-right opacity-0 group-hover:opacity-100 transition-opacity">
-                    <div class="flex items-center justify-end gap-sm">
-                      <button [routerLink]="['/inventory/edit', item.id]" class="p-xs hover:bg-primary/10 text-primary rounded" title="Edit">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
-                        </svg>
-                      </button>
-                      <button  (click)="confirmDelete(item.id)"  class="p-xs hover:bg-error/10 text-error rounded" title="Delete">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                        </svg>
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+                  {{item.status}}
+                </span>
+              </td>
+              <td class="px-lg py-md text-right opacity-0 group-hover:opacity-100 transition-opacity">
+                <div class="flex items-center justify-end gap-sm">
+                  <button [routerLink]="['/inventory/edit', item.id]"
+                    class="p-xs hover:bg-primary/10 text-primary rounded" title="Edit">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24"
+                      stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                    </svg>
+                  </button>
+                  <button (click)="confirmDelete(item.id)" class="p-xs hover:bg-error/10 text-error rounded"
+                    title="Delete">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24"
+                      stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                    </svg>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
-         
-        </div>
-      </main>
+
     </div>
+  </main>
+</div>

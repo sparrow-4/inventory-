@@ -6,6 +6,7 @@ export interface Product {
   price: number;
   quantity: number;
   status: 'In Stock' | 'Low Stock' | 'Out of Stock';
+  image?: string;
   lastUpdated: string;
 }
 

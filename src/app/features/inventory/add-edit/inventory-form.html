@@ -62,9 +62,9 @@
               <form [formGroup]="productForm" class="space-y-lg">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
                   <div class="space-y-sm">
-                    <label class="label-md text-on-surface-variant">Unit Price ($)</label>
+                    <label class="label-md text-on-surface-variant">Unit Price (₹)</label>
                     <div class="relative">
-                      <lucide-icon name="dollar-sign" class="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant/50"></lucide-icon>
+                      <lucide-icon name="indian-rupee" class="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant/50"></lucide-icon>
                       <input type="number" formControlName="price" placeholder="0.00" class="input-field w-full pl-12 py-3">
                     </div>
                   </div>
@@ -93,6 +93,28 @@
 
           <!-- Sidebar Form Info -->
           <div class="space-y-xl">
+            <!-- Product Image Upload -->
+            <div class="card space-y-md">
+              <h3 class="text-lg font-semibold border-b border-outline-variant pb-md">Product Image</h3>
+              <div class="flex flex-col items-center gap-md">
+                <div 
+                  class="w-full aspect-square bg-surface-container rounded-xl border-2 border-dashed border-outline-variant flex items-center justify-center overflow-hidden relative group cursor-pointer"
+                  (click)="fileInput.click()"
+                >
+                  <img *ngIf="productForm.get('image')?.value" [src]="productForm.get('image')?.value" class="w-full h-full object-cover">
+                  <div *ngIf="!productForm.get('image')?.value" class="flex flex-col items-center text-on-surface-variant/40">
+                    <lucide-icon name="camera" class="w-12 h-12 mb-sm"></lucide-icon>
+                    <span class="text-sm font-medium">Upload Image</span>
+                  </div>
+                  <div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                    <lucide-icon name="upload" class="w-8 h-8 text-white"></lucide-icon>
+                  </div>
+                </div>
+                <input #fileInput type="file" (change)="onFileSelected($event)" accept="image/*" class="hidden">
+                <p class="text-[11px] text-on-surface-variant text-center">Supported formats: JPG, PNG, WEBP (Max 2MB)</p>
+              </div>
+            </div>
+
             <div class="card bg-primary/[0.02] border-primary/20">
               <div class="flex items-center gap-md text-primary mb-md">
                 <lucide-icon name="info" class="w-5 h-5"></lucide-icon>

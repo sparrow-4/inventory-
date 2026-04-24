@@ -3,13 +3,12 @@ import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { FormsModule, ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { LucideAngularModule } from 'lucide-angular';
-import { NavbarComponent } from '../../../shared/components/navbar/navbar';
 import { InventoryService } from '../../../core/services/inventory.service';
 
 @Component({
   selector: 'app-inventory-form',
   standalone: true,
-  imports: [CommonModule, RouterModule, FormsModule, ReactiveFormsModule, NavbarComponent, LucideAngularModule],
+  imports: [CommonModule, RouterModule, FormsModule, ReactiveFormsModule, LucideAngularModule],
   templateUrl: './inventory-form.html',
   styleUrls: ['./inventory-form.css']
 })
@@ -35,7 +34,8 @@ export class InventoryFormComponent implements OnInit {
       category: ['', Validators.required],
       price: ['', [Validators.required, Validators.min(0)]],
       quantity: ['', [Validators.required, Validators.min(0)]],
-      description: ['']
+      description: [''],
+      image: ['']
     });
   }
 
@@ -86,6 +86,18 @@ export class InventoryFormComponent implements OnInit {
       }
 
       this.router.navigate(['/inventory']);
+    }
+  }
+
+  onFileSelected(event: any) {
+    const file = event.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const base64String = reader.result as string;
+        this.productForm.patchValue({ image: base64String });
+      };
+      reader.readAsDataURL(file);
     }
   }
 
